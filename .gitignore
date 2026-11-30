@@ -1,0 +1,19 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Mon Nov 30 14:52:30 2026
+
+@author: tianf
+"""
+
+# Python cache files
+__pycache__/
+*.py[cod]
+# Virtual environments
+.venv/
+venv/
+# Spyder settings
+.spyproject/
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+# Local secrets
+.env
