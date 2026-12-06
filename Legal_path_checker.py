@@ -26,19 +26,23 @@ def legal_path (path):
     
     """
     
-    
+    #the allowed moves
     allowed_moves = {
             "up": np.array([0, -1]),
             "down": np.array([0, 1]),
             "left": np.array([-1, 0]),
             "right": np.array([1, 0])
                     }
-
+    #goes through every step taken (thus  number of steps = len(path)-1)
     for step_i in range (0,len(path)-1):
-        
+            
+            #looks in what direction and size of the step that was made
             movement = path[step_i+1]- path[step_i]
+            
+            #checks if the made move is in the allowed_moves dictionary, gives True or False
             move = any(np.array_equal(movement, allowed) for allowed in allowed_moves.values())
             
+            #if the made move was illegal, the function stops and returns False
             if move == False:
                 return False
     
