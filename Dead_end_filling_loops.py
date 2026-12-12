@@ -11,17 +11,20 @@ from maze_env import make_maze
 import Legal_path_checker as lpc
 
 #maze parameters for testing purposes
-n=11
-seed = 22324
-loop_probability = 0.2
-maze, start = make_maze(n=n, seed=seed, loop_probability=0.2)
-plot_maze(maze, start)
+#n=11
+#seed = 22324
+#loop_probability = 0.2
+#maze, start = make_maze(n=n, seed=seed, loop_probability=0.2)
+#plot_maze(maze, start)
 
-maze_exit = lpc.finding_end(maze, n)
-copy_maze= np.copy(maze)
+#maze_exit = lpc.finding_end(maze, n)
+#copy_maze= np.copy(maze)
 
 
-def filling_dead_ends(maze,maze_exit,n):
+
+
+
+def filling_dead_ends(maze,maze_exit,n,start):
     """
     unchanged
     """
@@ -172,7 +175,7 @@ def creating_path(maze,maze_exit,start,n):
     count2 = 0
    
 
-    while True and count2<n**2:
+    while count2<n**2:
         count2+=1
         #checks if the last step is at the exit of the maze
         if np.array_equal(path[-1],maze_exit):
@@ -201,10 +204,10 @@ def creating_path(maze,maze_exit,start,n):
             break
 
  
-    
 
 
-def algoritme(maze, maze_exit, start, n):
+
+def algoritme_corner_wall(maze, maze_exit, start, n,loop_probability,seed):
    """
    The function that repeatedly calls for filling dead spaces, seeks a valid path, fill in wall
    until it finds a path or it runs out of tries and not found any viable path to the exit.
@@ -215,7 +218,7 @@ def algoritme(maze, maze_exit, start, n):
    """
    for i in range(int(np.floor(n/2))):
         
-        filling_dead_ends(maze, n, maze_exit)
+        filling_dead_ends(maze, maze_exit,n,start)
 
         path = creating_path(maze, maze_exit, start, n)
         
@@ -223,17 +226,18 @@ def algoritme(maze, maze_exit, start, n):
             return path
         
         #fills in the freespace that is farthes away from the exit and has two surrounding walls
-        result = fill_extra_wall(maze, maze_exit, start)
+        result = fill_extra_wall(maze, maze_exit, start,n)
 
         if result is False:
-            print("Geen oplossing gevonden")
+            #print("Geen oplossing gevonden")
             return None
         
-    print("Maximum aantal pogingen bereikt")
-    return None
+   #print("Maximum aantal pogingen bereikt")
+   return None
     
 
-def algoritme_T_fill(maze, maze_exit, start, n):
+#(maze,start,n,maze_exit,loop_probability
+def algoritme_T_fill(maze, start,n,maze_exit, loop_probability,seed):
     """
     The function that repeatedly calls for filling dead spaces, seeks a valid path, 
     fill in a free space with an T-shape wall.
@@ -248,25 +252,25 @@ def algoritme_T_fill(maze, maze_exit, start, n):
 
     for i in range(int(np.floor(n/2))):
 
-            filling_dead_ends(maze, maze_exit,n)
+            filling_dead_ends(maze, maze_exit,n,start)
 
             path = creating_path(maze, maze_exit, start, n)
             
             if path is not None:
                 return path
 
-            result = fill_extra_wall_T_split(maze, maze_exit, start)
+            result = fill_extra_wall_T_split(maze, maze_exit, start,n)
 
             if result is False:
-                print("Geen oplossing gevonden")
+                
                 return None
         
-    print("Maximum aantal pogingen bereikt")
+    
     return None
     
 
 
-def algoritme_random_wall(n,seed,loop_probability):
+def algoritme_random_wall(n,seed,loop_probability,maze,maze_exit,start):
     """
     The function that repeatedly calls for filling dead spaces, seeks a valid path, fill in a random wall
     until it finds a path or it runs out of tries and not found any viable path to the exit.
@@ -284,7 +288,7 @@ def algoritme_random_wall(n,seed,loop_probability):
         
         for i in range(int(np.floor(n/2))):
 
-            filling_dead_ends(maze, maze_exit,n)
+            filling_dead_ends(maze, maze_exit,n,start)
 
             path = creating_path(maze, maze_exit, start, n)
             
@@ -294,14 +298,13 @@ def algoritme_random_wall(n,seed,loop_probability):
             result = fill_extra_wall(maze, maze_exit, start,n,random=True)
             
             if result is False:
-                print("Geen oplossing gevonden")
                 break
             
-    print("Maximum aantal pogingen bereikt")
+    
     return None
 
 
-def algoritme_T_fill_random(n,seed, loop_probability):
+def algoritme_T_fill_random(n,seed, loop_probability,maze,maze_exit,start):
     """
     The function that repeatedly calls for filling dead spaces, seeks a valid path, 
     fill in a free space with an T-shape wall.
@@ -324,7 +327,7 @@ def algoritme_T_fill_random(n,seed, loop_probability):
         #how many repetetions of filling dead ends, seeking path, fil in radomly a T-shaped free space
         for i in range(int(np.floor(n/2))):
 
-            filling_dead_ends(maze,maze_exit,n)
+            filling_dead_ends(maze,maze_exit,n,start)
 
             path = creating_path(maze, maze_exit, start, n)
             
@@ -336,10 +339,10 @@ def algoritme_T_fill_random(n,seed, loop_probability):
             
             #stops the sequence if no new wall was placed
             if result is False:
-                print("Geen oplossing gevonden")
+                #print("Geen oplossing gevonden")
                 return None
         
-    print("Maximum aantal pogingen bereikt")
+    #print("Maximum aantal pogingen bereikt")
     return None
 
 
