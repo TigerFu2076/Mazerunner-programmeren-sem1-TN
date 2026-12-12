@@ -47,15 +47,15 @@ Seeking a path in the resulted maze from the start to end:
 #maze_exit = lpc.finding_end(maze, n)
 #copy_maze= np.copy(maze)
 
-def dead_end_filling(maze=maze,start=start,n=n,maze_exit=maze_exit,loop_probability =loop_probability):
+def dead_end_filling(maze,start,n,maze_exit,loop_probability,seed):
     """
     Algoritme according to dead end filling method. The algoritme fills 
     free space that is surrounded by three walls. It keeps filling spaces until 
     an itteration has not filled up a free space with a wall. At that point a path from start 
     to end is made.
-    For mazes containing loops it can fail to find a path from 
-    start to end, for that reason this algorithme will not 
-    try mazes that has a chance to have loops. For none loop mazes succes rate is 100%
+    #For mazes containing loops it can fail to find a path from 
+    #start to end, for that reason this algorithme will not 
+    #try mazes that has a chance to have loops. For none loop mazes succes rate is 100%
     
     parameters: 
     maze, 2d array, the maze that is being solved
@@ -70,8 +70,8 @@ def dead_end_filling(maze=maze,start=start,n=n,maze_exit=maze_exit,loop_probabil
     """
     
     #checks if the generated maze could contain loops
-    if loop_probability == None or loop_probability> 0:
-        return print('Can not solve mazes with loops') #algoritme gives up with mazes that can have loops
+    #if loop_probability == None or loop_probability> 0:
+        #return #print('Can not solve mazes with loops') #algoritme gives up with mazes that can have loops
     
     changed = True
     count = 0
